@@ -15,10 +15,10 @@ export interface NotebookRuntime {
   stop(id: string): Promise<void>
   writeFile(uri: string, content: string): Promise<void>
 }
-type Connection = Awaited<ReturnType<typeof createNodeRpc>>
 export const createRuntime = (
   connect: typeof createNodeRpc = createNodeRpc,
 ): NotebookRuntime => {
+  type Connection = Awaited<ReturnType<typeof createNodeRpc>>
   let rpcPromise: Promise<Connection> | undefined
   const rpc = async (): Promise<Connection> => {
     rpcPromise ??= connect({ id: 'builtin.notebook.kernel' })

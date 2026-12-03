@@ -3,7 +3,7 @@ import { viewId } from '../Constants/Constants.ts'
 import { createInstance } from '../CreateInstance/CreateInstance.ts'
 
 export const view: View<VirtualDomViewInstance> = {
-  create: createInstance,
+  create: (context) => createInstance({ context }),
   displayName: 'Notebook',
   eventListeners: [
     {

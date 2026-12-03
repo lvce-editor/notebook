@@ -4,10 +4,12 @@ export const action = async (
   name: string,
   value?: string,
 ): Promise<void> => {
-  const states = await Command.execute('Viewlet.getAllStates')
+  const states = (await Command.execute('Viewlet.getAllStates')) as Readonly<
+    Record<string, { readonly viewId: string; readonly uid: number }>
+  >
   const view = Object.values(states).find(
-    (entry: any) => entry.viewId === 'notebook.views.notebook',
-  ) as any
+    (entry) => entry.viewId === 'notebook.views.notebook',
+  )
   if (!view) throw new Error('Notebook view not found')
   await Command.execute(
     'Viewlet.executeViewletCommand',

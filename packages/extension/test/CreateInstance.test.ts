@@ -24,8 +24,8 @@ const setup = async (
     },
     ...overrides,
   }
-  const instance = await createInstance(
-    {
+  const instance = await createInstance({
+    context: {
       requestRerender: async () => {},
       showContextMenu: async () => {},
       uid: 1,
@@ -33,7 +33,7 @@ const setup = async (
       viewId: 'notebook',
     },
     runtime,
-  )
+  })
   return {
     instance,
     text: async (): Promise<string> => JSON.stringify(instance.render()),
@@ -133,11 +133,13 @@ test('unknown actions and nonexistent cells do nothing', async () => {
 test('restores unsaved content', async () => {
   const content = JSON.stringify(newNotebook())
   const instance = await createInstance({
-    requestRerender: async () => {},
-    showContextMenu: async () => {},
-    state: { content, uri: 'file:///a.ipynb' },
-    uid: 2,
-    viewId: 'notebook',
+    context: {
+      requestRerender: async () => {},
+      showContextMenu: async () => {},
+      state: { content, uri: 'file:///a.ipynb' },
+      uid: 2,
+      viewId: 'notebook',
+    },
   })
   expect(instance.saveState().content).toBe(content)
 })

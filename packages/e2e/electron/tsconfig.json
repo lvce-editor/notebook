@@ -1,11 +1,13 @@
 {
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "target": "esnext",
-    "lib": ["esnext", "DOM"],
+    "lib": ["esnext", "dom"],
     "checkJs": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
-    "module": "NodeNext",
+    "module": "nodenext",
     "types": ["node"],
     "moduleResolution": "nodenext",
     "rootDir": ".",

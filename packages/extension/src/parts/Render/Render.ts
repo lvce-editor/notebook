@@ -10,6 +10,8 @@ import {
   type Notebook,
   type DeepReadonly,
 } from '../NotebookDocument/NotebookDocument.ts'
+import * as UiStrings from '../UiStrings/UiStrings.ts'
+
 const handleNotebookAction = 'handleNotebookAction'
 const handleNotebookInput = 'handleNotebookInput'
 export interface NotebookState {
@@ -72,7 +74,7 @@ export const render = (
       type: E.Main,
     },
     titleNode,
-    text(`Notebook${dirty ? ' •' : ''}`),
+    text(UiStrings.notebookTitle(dirty)),
     toolbarNode,
     ...button('Add code cell', 'add-code', busy || !!error),
     ...button('Add Markdown cell', 'add-markdown', busy || !!error),
@@ -92,7 +94,7 @@ export const render = (
       cellTypeNode,
       text(`${cell.cell_type} ${cell.execution_count ?? ''}`),
       {
-        ariaLabel: `Cell ${index + 1} source`,
+        ariaLabel: UiStrings.cellSource(index + 1),
         childCount: 0,
         className: 'NotebookSource',
         disabled: busy,

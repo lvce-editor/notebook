@@ -86,7 +86,7 @@ export const test = async ({
         .locator(
           '.Editor, .Notebook, .ExtensionDetailName, .RunningExtensions, .Extensions',
         )
-        .first()
+        .nth(0)
       await expect(restoredView).toBeVisible()
       return page
     }
