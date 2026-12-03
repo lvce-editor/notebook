@@ -20,10 +20,17 @@ export interface NotebookInstance extends VirtualDomViewInstance {
   renderActionsDom(): readonly VirtualDomNode[]
   saveState(): { uri: string; content?: string }
 }
-export const createInstance = async (
-  context?: Readonly<ViewContext & { readonly uri?: string }>,
-  runtime: Readonly<NotebookRuntime> = createRuntime(),
-): Promise<NotebookInstance> => {
+interface CreateInstanceOptions {
+  readonly context?:
+    | Readonly<ViewContext & { readonly uri?: string }>
+    | undefined
+  readonly runtime?: Readonly<NotebookRuntime>
+}
+
+export const createInstance = async ({
+  context,
+  runtime = createRuntime(),
+}: CreateInstanceOptions = {}): Promise<NotebookInstance> => {
   const saved = context?.state as { uri?: string; content?: string } | undefined
   const uri = context?.uri || saved?.uri || ''
   const state: NotebookState = {
@@ -96,7 +103,7 @@ export const createInstance = async (
     current: number,
   ): Promise<void> => {
     const { notebook } = state
-    const [action, indexText] = name.split(':')
+    const [action, indexText] = name.split(':', 2)
     const index = Number(indexText)
     if (name === 'add-code' || name === 'add-markdown') {
       notebook.cells.push(newCell(name === 'add-code' ? 'code' : 'markdown'))
@@ -134,10 +141,12 @@ export const createInstance = async (
       const { busy, error, notebook } = state
       if (disposed || busy || error) return
       const cell = notebook.cells[Number(name)]
-      if (cell) {
-        cell.source = value
-        state.dirty = true
+      if (!cell) {
+        return
       }
+
+      cell.source = value
+      state.dirty = true
     },
     render: (): readonly VirtualDomNode[] => render(state),
     renderActionsDom: (): readonly VirtualDomNode[] => [],
