@@ -24,19 +24,11 @@ await context.watch()
 const serverPackagePath = path.join(root, 'packages', 'server', 'package.json')
 const serverRequire = createRequire(serverPackagePath)
 const serverPath = serverRequire.resolve('@lvce-editor/server/bin/server.js')
-const server = spawn(
-  process.execPath,
-  [
-    serverPath,
-    '--only-extension=packages/extension',
-    '--test-path=packages/e2e',
-  ],
-  {
-    cwd: root,
-    env: { ...process.env, PORT: process.env.PORT || '3000' },
-    stdio: 'inherit',
-  },
-)
+const server = spawn(process.execPath, [serverPath, '--only-extension=packages/extension', '--test-path=packages/e2e'], {
+  cwd: root,
+  env: { ...process.env, PORT: process.env.PORT || '3000' },
+  stdio: 'inherit',
+})
 
 const stop = async (): Promise<void> => {
   server.kill()

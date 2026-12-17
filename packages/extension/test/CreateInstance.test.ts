@@ -48,9 +48,7 @@ test('creates code and Markdown cells, edits and removes cells, and saves valid 
   instance.handleNotebookInput('1', '# Title')
   await instance.handleNotebookAction('remove:0')
   await instance.handleNotebookAction('save')
-  expect(JSON.parse(written()).cells).toEqual([
-    expect.objectContaining({ cell_type: 'markdown', source: '# Title' }),
-  ])
+  expect(JSON.parse(written()).cells).toEqual([expect.objectContaining({ cell_type: 'markdown', source: '# Title' })])
   expect(instance.saveState()).toEqual({ uri: 'file:///a.ipynb' })
   expect(instance.renderActionsDom()).toEqual([])
 })

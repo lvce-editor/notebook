@@ -2,13 +2,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { action } from './_notebook.ts'
 export const name = 'notebook-remove'
-export const test: Test = async ({
-  Command,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-}) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/notebook-remove.ipynb`
   await FileSystem.writeFile(

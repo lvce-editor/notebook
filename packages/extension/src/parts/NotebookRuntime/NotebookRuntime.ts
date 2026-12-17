@@ -1,9 +1,4 @@
-import {
-  createNodeRpc,
-  getPlatform,
-  readFile,
-  writeFile,
-} from '@lvce-editor/api'
+import { createNodeRpc, getPlatform, readFile, writeFile } from '@lvce-editor/api'
 export interface ExecutionResult {
   execution_count: number | null
   outputs: Record<string, unknown>[]
@@ -15,9 +10,7 @@ export interface NotebookRuntime {
   stop(id: string): Promise<void>
   writeFile(uri: string, content: string): Promise<void>
 }
-export const createRuntime = (
-  connect: typeof createNodeRpc = createNodeRpc,
-): NotebookRuntime => {
+export const createRuntime = (connect: typeof createNodeRpc = createNodeRpc): NotebookRuntime => {
   type Connection = Awaited<ReturnType<typeof createNodeRpc>>
   let rpcPromise: Promise<Connection> | undefined
   const rpc = async (): Promise<Connection> => {

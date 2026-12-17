@@ -22,13 +22,7 @@ const { commitHash } = await sharedProcess.exportStatic({
   testPath: 'packages/e2e',
   root,
 })
-const extensionDirectory = join(
-  root,
-  'dist',
-  commitHash,
-  'extensions',
-  extensionId,
-)
+const extensionDirectory = join(root, 'dist', commitHash, 'extensions', extensionId)
 await cp(join(root, 'dist2'), extensionDirectory, {
   recursive: true,
   force: true,

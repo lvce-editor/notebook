@@ -16,11 +16,7 @@ interface CellResult {
 }
 await test('Jupyter executes cells with persistent state, streams, expression output and errors', async () => {
   try {
-    const first = (await run(
-      'test',
-      'python3',
-      'value = 40\nprint("hello")',
-    )) as CellResult
+    const first = (await run('test', 'python3', 'value = 40\nprint("hello")')) as CellResult
     assert.equal(first.execution_count, 1)
     assert.equal(first.outputs[0].text, 'hello\n')
     const second = (await run('test', 'python3', 'value + 2')) as CellResult

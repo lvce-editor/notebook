@@ -36,10 +36,7 @@ await writeFile(
 const child = spawn(
   process.execPath,
   [
-    join(
-      root,
-      'node_modules/@lvce-editor/test-with-playwright/bin/test-with-playwright.js',
-    ),
+    join(root, 'node_modules/@lvce-editor/test-with-playwright/bin/test-with-playwright.js'),
     '--test-path=electron',
     '--filter=notebook-electron.ts',
     '--runtime=electron',

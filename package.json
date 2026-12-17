@@ -25,13 +25,14 @@
   "author": "LVCE Editor",
   "license": "MIT",
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/eslint-config": "^19.4.0",
     "eslint": "10.9.1",
     "knip": "^6.32.2",
     "prettier": "^4.0.0-alpha.13",
     "typescript": "^6.0.3"
   },
   "prettier": {
+    "printWidth": 150,
     "semi": false,
     "singleQuote": true
   }
