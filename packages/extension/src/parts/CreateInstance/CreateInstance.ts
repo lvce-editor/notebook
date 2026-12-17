@@ -1,6 +1,6 @@
 import type { ViewContext, VirtualDomViewInstance } from '@lvce-editor/api'
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
-import { kernelName, newCell, newNotebook, parseNotebook, sourceText } from '../NotebookDocument/NotebookDocument.ts'
+import { type Cell, kernelName, newCell, newNotebook, parseNotebook, sourceText } from '../NotebookDocument/NotebookDocument.ts'
 import { createRuntime, type NotebookRuntime } from '../NotebookRuntime/NotebookRuntime.ts'
 import { render, type NotebookState } from '../Render/Render.ts'
 export interface NotebookInstance extends VirtualDomViewInstance {
@@ -62,7 +62,7 @@ export const createInstance = async ({ context, runtime = createRuntime() }: Cre
   }
   const runCell = async (index: number, current: number): Promise<void> => {
     const { notebook } = state
-    const cell = notebook.cells[index]
+    const cell = notebook.cells[index] as Cell | undefined
     if (cell?.cell_type !== 'code') return
     state.busy = true
     const platform = await runtime.getPlatform()
@@ -118,7 +118,7 @@ export const createInstance = async ({ context, runtime = createRuntime() }: Cre
     handleNotebookInput(name: string, value: string): void {
       const { busy, error, notebook } = state
       if (disposed || busy || error) return
-      const cell = notebook.cells[Number(name)]
+      const cell = notebook.cells[Number(name)] as Cell | undefined
       if (!cell) {
         return
       }

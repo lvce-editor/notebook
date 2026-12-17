@@ -17,17 +17,20 @@ test('preserves metadata, multiline source, attachments, outputs and unknown fie
   expect(parseNotebook(JSON.stringify(notebook))).toEqual(notebook)
   expect(sourceText(notebook.cells[0].source)).toBe('hello\nworld')
 })
-test.each(['null', '[]', '{}', '{"nbformat":3}', '{invalid'])('rejects invalid notebook %s', (content) => {
-  expect(() => parseNotebook(content)).toThrow()
+test.each(['null', '[]', '{}', '{"nbformat":3}'])('rejects invalid notebook %s', (content) => {
+  expect(() => parseNotebook(content)).toThrow('Expected a Jupyter notebook in nbformat 4')
+})
+test('rejects invalid notebook JSON', () => {
+  expect(() => parseNotebook('{invalid')).toThrow(SyntaxError)
 })
 test.each([
-  { cell_type: 'unknown' },
-  { ...newCell('code'), source: [1] },
-  { ...newCell('code'), outputs: null },
-  { ...newCell('code'), execution_count: 'x' },
-  { ...newCell('markdown'), metadata: [] },
-])('rejects invalid cells', (cell: unknown) => {
-  expect(() => parseNotebook(JSON.stringify({ ...newNotebook(), cells: [cell] }))).toThrow()
+  { cell: { cell_type: 'unknown' }, message: 'Invalid notebook cell' },
+  { cell: { ...newCell('code'), source: [1] }, message: 'Invalid notebook cell' },
+  { cell: { ...newCell('code'), outputs: null }, message: 'Invalid code cell outputs or execution count' },
+  { cell: { ...newCell('code'), execution_count: 'x' }, message: 'Invalid code cell outputs or execution count' },
+  { cell: { ...newCell('markdown'), metadata: [] }, message: 'Invalid notebook cell' },
+])('rejects invalid cells', ({ cell, message }: { readonly cell: unknown; readonly message: string }) => {
+  expect(() => parseNotebook(JSON.stringify({ ...newNotebook(), cells: [cell] }))).toThrow(message)
 })
 test('accepts code output and raw cells', () => {
   const notebook = {
