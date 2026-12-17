@@ -12,11 +12,7 @@ export const view: View<VirtualDomViewInstance> = {
     },
     {
       name: 'handleNotebookInput',
-      params: [
-        'handleNotebookInput',
-        'event.currentTarget.name',
-        'event.currentTarget.value',
-      ],
+      params: ['handleNotebookInput', 'event.currentTarget.name', 'event.currentTarget.value'],
     },
   ],
   icon: 'notebook',

@@ -7,9 +7,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main }) => {
   await FileSystem.writeFile(uri, '{}')
   await Main.openUri(uri)
   const element1 = Locator('.NotebookStatus')
-  await expect(element1).toHaveText(
-    'Error: Expected a Jupyter notebook in nbformat 4',
-  )
+  await expect(element1).toHaveText('Error: Expected a Jupyter notebook in nbformat 4')
   const element2 = Locator('.NotebookCell')
   await expect(element2).toHaveCount(0)
 }

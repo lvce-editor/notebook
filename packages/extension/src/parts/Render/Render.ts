@@ -1,15 +1,5 @@
-import {
-  AriaRoles,
-  text,
-  VirtualDomElements as E,
-  type VirtualDomNode,
-} from '@lvce-editor/virtual-dom-worker'
-import {
-  outputText,
-  sourceText,
-  type Notebook,
-  type DeepReadonly,
-} from '../NotebookDocument/NotebookDocument.ts'
+import { AriaRoles, text, VirtualDomElements as E, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
+import { outputText, sourceText, type Notebook, type DeepReadonly } from '../NotebookDocument/NotebookDocument.ts'
 import * as UiStrings from '../UiStrings/UiStrings.ts'
 
 const handleNotebookAction = 'handleNotebookAction'
@@ -48,11 +38,7 @@ const outputNode: VirtualDomNode = {
   className: 'NotebookOutput',
   type: E.Pre,
 }
-const button = (
-  label: string,
-  name: string,
-  disabled: boolean,
-): VirtualDomNode[] => [
+const button = (label: string, name: string, disabled: boolean): VirtualDomNode[] => [
   {
     childCount: 1,
     className: 'NotebookButton',
@@ -63,9 +49,7 @@ const button = (
   },
   text(label),
 ]
-export const render = (
-  state: DeepReadonly<NotebookState>,
-): readonly VirtualDomNode[] => {
+export const render = (state: DeepReadonly<NotebookState>): readonly VirtualDomNode[] => {
   const { busy, dirty, error, notebook, status, uri } = state
   const dom: VirtualDomNode[] = [
     {
@@ -110,8 +94,7 @@ export const render = (
       },
       ...button('Remove cell', `remove:${index}`, busy),
     )
-    if (cell.cell_type === 'code')
-      dom.push(...button('Run cell', `run:${index}`, busy))
+    if (cell.cell_type === 'code') dom.push(...button('Run cell', `run:${index}`, busy))
     for (const output of outputs) dom.push(outputNode, text(outputText(output)))
   }
   return dom

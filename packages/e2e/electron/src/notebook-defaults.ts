@@ -7,14 +7,8 @@ import { join } from 'node:path'
 
 export const name = 'notebook-defaults'
 
-export const test = async ({
-  electronApp,
-}: {
-  readonly electronApp: Readonly<ElectronApplication>
-}): Promise<void> => {
-  const executablePath = await electronApp.evaluate(({ app }) =>
-    app.getPath('exe'),
-  )
+export const test = async ({ electronApp }: { readonly electronApp: Readonly<ElectronApplication> }): Promise<void> => {
+  const executablePath = await electronApp.evaluate(({ app }) => app.getPath('exe'))
   await electronApp.close()
   const profile = await mkdtemp(join(tmpdir(), 'notebook-defaults-'))
   let app: ElectronApplication | undefined
@@ -62,37 +56,21 @@ export const test = async ({
     }
     const launch = async (): Promise<Page> => {
       app = await _electron.launch({
-        args: [
-          '--no-sandbox',
-          `--user-data-dir=${join(profile, 'chromium')}`,
-          notebook,
-        ],
+        args: ['--no-sandbox', `--user-data-dir=${join(profile, 'chromium')}`, notebook],
         env,
         executablePath,
       })
-      const childPaths = await app.evaluate(() =>
-        ['CONFIG', 'DATA', 'STATE', 'CACHE'].map(
-          (kind) => process.env[`XDG_${kind}_HOME`],
-        ),
-      )
-      expect(childPaths).toEqual(
-        ['config', 'data', 'state', 'cache'].map((kind) => join(profile, kind)),
-      )
+      const childPaths = await app.evaluate(() => ['CONFIG', 'DATA', 'STATE', 'CACHE'].map((kind) => process.env[`XDG_${kind}_HOME`]))
+      expect(childPaths).toEqual(['config', 'data', 'state', 'cache'].map((kind) => join(profile, kind)))
       const page = await app.firstWindow()
       const workbench2 = page.locator('.Workbench')
       await expect(workbench2).toBeVisible()
       // Startup can restore the previous tab or open the command-line notebook.
-      const restoredView = page
-        .locator(
-          '.Editor, .Notebook, .ExtensionDetailName, .RunningExtensions, .Extensions',
-        )
-        .nth(0)
+      const restoredView = page.locator('.Editor, .Notebook, .ExtensionDetailName, .RunningExtensions, .Extensions').nth(0)
       await expect(restoredView).toBeVisible()
       return page
     }
-    const openDetail = async (
-      page: Readonly<Pick<Page, 'bringToFront' | 'locator'>>,
-    ): Promise<void> => {
+    const openDetail = async (page: Readonly<Pick<Page, 'bringToFront' | 'locator'>>): Promise<void> => {
       await page.bringToFront()
       const extensions = page.locator('.Extensions')
       if (!(await extensions.isVisible())) {
@@ -139,16 +117,8 @@ export const test = async ({
     // eslint-disable-next-line e2e/no-direct-click -- enable the bundled extension through its detail action
     await page.locator('[name="Enable"]').click()
     await expect(disable2).toBeVisible()
-    const enablementPath = join(
-      profile,
-      'data/lvce/extensions/disabled-extensions.json',
-    )
-    await expect
-      .poll(
-        async () =>
-          JSON.parse(await readFile(enablementPath, 'utf8')).enabledExtensions,
-      )
-      .toContain('builtin.notebook')
+    const enablementPath = join(profile, 'data/lvce/extensions/disabled-extensions.json')
+    await expect.poll(async () => JSON.parse(await readFile(enablementPath, 'utf8')).enabledExtensions).toContain('builtin.notebook')
     await app!.close()
     app = undefined
 
@@ -161,14 +131,10 @@ export const test = async ({
     await page.keyboard.press('Control+Alt+2')
     // eslint-disable-next-line e2e/no-direct-click -- return to the notebook workspace
     await page.locator('.ActivityBarItem[title^="Explorer"]').click()
-    await page
-      .getByRole('treeitem', { exact: true, name: 'example.ipynb' })
-      .dblclick()
+    await page.getByRole('treeitem', { exact: true, name: 'example.ipynb' }).dblclick()
     const reopenedSource = page.locator('.NotebookSource')
     await expect(reopenedSource).toHaveValue('print(42)')
-    expect(
-      JSON.parse(await readFile(enablementPath, 'utf8')).enabledExtensions,
-    ).toEqual(['builtin.notebook'])
+    expect(JSON.parse(await readFile(enablementPath, 'utf8')).enabledExtensions).toEqual(['builtin.notebook'])
   } finally {
     await app?.close()
     await rm(profile, { force: true, recursive: true })

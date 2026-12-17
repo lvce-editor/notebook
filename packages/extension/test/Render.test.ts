@@ -1,9 +1,6 @@
 import { expect, test } from '@jest/globals'
 import { validate } from '@lvce-editor/virtual-dom-worker'
-import {
-  newCell,
-  newNotebook,
-} from '../src/parts/NotebookDocument/NotebookDocument.ts'
+import { newCell, newNotebook } from '../src/parts/NotebookDocument/NotebookDocument.ts'
 import { render } from '../src/parts/Render/Render.ts'
 test('renders valid DOM with controls, source and plain text outputs', () => {
   const notebook = newNotebook()
@@ -24,9 +21,7 @@ test('renders valid DOM with controls, source and plain text outputs', () => {
     uri: 'a.ipynb',
   })
   expect(() => validate(dom)).not.toThrow()
-  expect(dom).toContainEqual(
-    expect.objectContaining({ text: '<script>plain</script>' }),
-  )
+  expect(dom).toContainEqual(expect.objectContaining({ text: '<script>plain</script>' }))
   expect(dom).toContainEqual(expect.objectContaining({ text: 'Notebook •' }))
 })
 test('invalid notebook displays an error and disables modification', () => {
@@ -39,7 +34,5 @@ test('invalid notebook displays an error and disables modification', () => {
     uri: '',
   })
   expect(() => validate(dom)).not.toThrow()
-  expect(dom).toContainEqual(
-    expect.objectContaining({ disabled: true, name: 'save' }),
-  )
+  expect(dom).toContainEqual(expect.objectContaining({ disabled: true, name: 'save' }))
 })

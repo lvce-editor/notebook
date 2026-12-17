@@ -16,27 +16,14 @@ const commonjs = require('@rollup/plugin-commonjs') as () => Plugin
 fs.rmSync(output, { recursive: true, force: true })
 fs.mkdirSync(path.join(output, 'media'), { recursive: true })
 fs.copyFileSync(join(root, 'README.md'), join(output, 'README.md'))
-fs.copyFileSync(
-  join(extension, 'extension.json'),
-  join(output, 'extension.json'),
-)
-fs.copyFileSync(
-  join(extension, 'media', 'notebook.css'),
-  join(output, 'media', 'notebook.css'),
-)
-fs.copyFileSync(
-  join(extension, 'media', 'notebook.svg'),
-  join(output, 'media', 'notebook.svg'),
-)
+fs.copyFileSync(join(extension, 'extension.json'), join(output, 'extension.json'))
+fs.copyFileSync(join(extension, 'media', 'notebook.css'), join(output, 'media', 'notebook.css'))
+fs.copyFileSync(join(extension, 'media', 'notebook.svg'), join(output, 'media', 'notebook.svg'))
 
 const bundle = await rollup({
   input: join(extension, 'src', 'notebookMain.ts'),
   external: ['electron', 'node:*'],
-  plugins: [
-    nodeResolve({ browser: true }),
-    commonjs(),
-    esbuild({ target: 'esnext' }),
-  ],
+  plugins: [nodeResolve({ browser: true }), commonjs(), esbuild({ target: 'esnext' })],
   treeshake: { moduleSideEffects: false },
 })
 
@@ -58,10 +45,7 @@ await esbuildNode.build({
   format: 'esm',
   target: 'esnext',
 })
-fs.copyFileSync(
-  join(root, 'packages/node/src/kernel.py'),
-  join(output, 'dist/kernel.py'),
-)
+fs.copyFileSync(join(root, 'packages/node/src/kernel.py'), join(output, 'dist/kernel.py'))
 
 await packageExtension({
   highestCompression: true,

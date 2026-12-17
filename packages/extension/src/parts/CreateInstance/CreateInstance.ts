@@ -1,16 +1,7 @@
 import type { ViewContext, VirtualDomViewInstance } from '@lvce-editor/api'
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
-import {
-  kernelName,
-  newCell,
-  newNotebook,
-  parseNotebook,
-  sourceText,
-} from '../NotebookDocument/NotebookDocument.ts'
-import {
-  createRuntime,
-  type NotebookRuntime,
-} from '../NotebookRuntime/NotebookRuntime.ts'
+import { kernelName, newCell, newNotebook, parseNotebook, sourceText } from '../NotebookDocument/NotebookDocument.ts'
+import { createRuntime, type NotebookRuntime } from '../NotebookRuntime/NotebookRuntime.ts'
 import { render, type NotebookState } from '../Render/Render.ts'
 export interface NotebookInstance extends VirtualDomViewInstance {
   dispose(): Promise<void>
@@ -21,16 +12,11 @@ export interface NotebookInstance extends VirtualDomViewInstance {
   saveState(): { uri: string; content?: string }
 }
 interface CreateInstanceOptions {
-  readonly context?:
-    | Readonly<ViewContext & { readonly uri?: string }>
-    | undefined
+  readonly context?: Readonly<ViewContext & { readonly uri?: string }> | undefined
   readonly runtime?: Readonly<NotebookRuntime>
 }
 
-export const createInstance = async ({
-  context,
-  runtime = createRuntime(),
-}: CreateInstanceOptions = {}): Promise<NotebookInstance> => {
+export const createInstance = async ({ context, runtime = createRuntime() }: CreateInstanceOptions = {}): Promise<NotebookInstance> => {
   const saved = context?.state as { uri?: string; content?: string } | undefined
   const uri = context?.uri || saved?.uri || ''
   const state: NotebookState = {
@@ -52,8 +38,7 @@ export const createInstance = async ({
   } catch (error) {
     state.error = String(error)
   }
-  const isCurrent = (current: number): boolean =>
-    !disposed && current === generation
+  const isCurrent = (current: number): boolean => !disposed && current === generation
   const stopKernel = async (): Promise<void> => {
     generation++
     state.busy = true
@@ -87,21 +72,14 @@ export const createInstance = async ({
       return
     }
     state.status = 'Running cell…'
-    const result = await runtime.run(
-      id,
-      kernelName(notebook),
-      sourceText(cell.source),
-    )
+    const result = await runtime.run(id, kernelName(notebook), sourceText(cell.source))
     if (!isCurrent(current)) return
     cell.outputs = result.outputs
     cell.execution_count = result.execution_count
     state.dirty = true
     state.status = 'Cell finished'
   }
-  const performAction = async (
-    name: string,
-    current: number,
-  ): Promise<void> => {
+  const performAction = async (name: string, current: number): Promise<void> => {
     const { notebook } = state
     const [action, indexText] = name.split(':', 2)
     const index = Number(indexText)

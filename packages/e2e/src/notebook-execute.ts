@@ -2,13 +2,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { action } from './_notebook.ts'
 export const name = 'notebook-execute'
-export const test: Test = async ({
-  Command,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-}) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const uri = `${tmpDir}/execute.ipynb`
   await FileSystem.writeFile(
@@ -41,9 +35,7 @@ export const test: Test = async ({
   await action(Command, 'run:0')
   if ((await Command.execute('Layout.getPlatform')) === 1) {
     const element1 = Locator('.NotebookStatus')
-    await expect(element1).toHaveText(
-      'Code execution is not supported on the web',
-    )
+    await expect(element1).toHaveText('Code execution is not supported on the web')
     return
   }
   const executionStatus = Locator('.NotebookStatus')

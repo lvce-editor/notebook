@@ -1,9 +1,4 @@
-import {
-  activate as activateExtensionApi,
-  executeCommand,
-  registerCommand,
-  registerView,
-} from '@lvce-editor/api'
+import { activate as activateExtensionApi, executeCommand, registerCommand, registerView } from '@lvce-editor/api'
 import { viewId } from '../Constants/Constants.ts'
 import * as NotebookView from '../NotebookView/NotebookView.ts'
 

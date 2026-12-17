@@ -33,7 +33,4 @@ await esbuild.build({
   format: 'esm',
   target: 'esnext',
 })
-fs.copyFileSync(
-  path.join(root, 'packages/node/src/kernel.py'),
-  path.join(outdir, 'kernel.py'),
-)
+fs.copyFileSync(path.join(root, 'packages/node/src/kernel.py'), path.join(outdir, 'kernel.py'))

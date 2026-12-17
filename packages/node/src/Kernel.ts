@@ -26,8 +26,7 @@ export const stop = (id: string): void => {
 }
 const start = (id: string, kernel: string): Session => {
   const child = spawn(
-    process.env.NOTEBOOK_PYTHON ||
-      (process.platform === 'win32' ? 'python' : 'python3'),
+    process.env.NOTEBOOK_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
     ['-u', fileURLToPath(new URL('kernel.py', import.meta.url)), kernel],
     { stdio: 'pipe' },
   )
@@ -43,13 +42,7 @@ const start = (id: string, kernel: string): Session => {
     stop(id)
   }
   child.on('error', fail)
-  child.on('exit', () =>
-    fail(
-      new Error(
-        `Kernel exited. Install Python with jupyter_client and ipykernel. ${session.stderr}`,
-      ),
-    ),
-  )
+  child.on('exit', () => fail(new Error(`Kernel exited. Install Python with jupyter_client and ipykernel. ${session.stderr}`)))
   child.stdin.on('error', fail)
   child.stderr.setEncoding('utf8')
   child.stderr.on('data', (data: string) => {
@@ -76,17 +69,8 @@ const start = (id: string, kernel: string): Session => {
   })
   return session
 }
-export const run = async (
-  id: string,
-  kernel: string,
-  source: string,
-): Promise<unknown> => {
-  if (
-    typeof id !== 'string' ||
-    typeof kernel !== 'string' ||
-    typeof source !== 'string'
-  )
-    throw new TypeError('Invalid execution request')
+export const run = async (id: string, kernel: string, source: string): Promise<unknown> => {
+  if (typeof id !== 'string' || typeof kernel !== 'string' || typeof source !== 'string') throw new TypeError('Invalid execution request')
   const session = sessions.get(id) || start(id, kernel)
   if (session.pending) throw new Error('A cell is already running')
   return new Promise((resolve, reject) => {
