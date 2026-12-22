@@ -14,7 +14,7 @@ test('preserves metadata, multiline source, attachments, outputs and unknown fie
     ],
     extra: true,
   }
-  expect(parseNotebook(JSON.stringify(notebook))).toEqual(notebook)
+  expect(parseNotebook(JSON.stringify(notebook))).toStrictEqual(notebook)
   expect(sourceText(notebook.cells[0].source)).toBe('hello\nworld')
 })
 test.each(['null', '[]', '{}', '{"nbformat":3}'])('rejects invalid notebook %s', (content) => {
@@ -37,7 +37,7 @@ test('accepts code output and raw cells', () => {
     ...newNotebook(),
     cells: [newCell('code'), { ...newCell('markdown'), cell_type: 'raw' }],
   }
-  expect(parseNotebook(JSON.stringify(notebook))).toEqual(notebook)
+  expect(parseNotebook(JSON.stringify(notebook))).toStrictEqual(notebook)
 })
 test('normalizes output text without rendering HTML', () => {
   expect(outputText({ output_type: 'stream', text: ['a', 'b'] })).toBe('ab')
